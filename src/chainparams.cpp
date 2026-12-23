@@ -139,6 +139,13 @@ static void ApplyCommonConsensus(Consensus::Params& consensus, bool testnet_min_
 
     consensus.nMinimumChainWork = uint256{};
     consensus.defaultAssumeValid = uint256{};
+
+    // Litecoin v0.21.5.x MWEB consensus hardening: active from genesis on B0RG
+    // (no Litecoin exploit block or frozen output IDs apply to B0RG's chain).
+    consensus.mweb_input_metadata_grandfather_blockhash = uint256();
+    consensus.mweb_pegout_feature_activation_height = 0;
+    consensus.mweb_extradata_feature_activation_height = 0;
+    consensus.frozen_mweb_output_ids.clear();
     consensus.signet_blocks = false;
     consensus.signet_challenge.clear();
 }
