@@ -6,11 +6,13 @@
 
 ## ⬇️ Download the Wallet
 
-**[Download B0RG Wallet v1.0.0 for Windows](https://github.com/b0rg-collective/b0rg/releases/download/v1.0.0/b0rg-win64.zip)** · [Linux node + wallet](https://github.com/b0rg-collective/b0rg/releases/download/v1.0.0/b0rg-phase1-linux-x86_64.tar.gz) · [All downloads and checksums](https://github.com/b0rg-collective/b0rg/releases/tag/v1.0.0)
+**[Download B0RG Wallet v1.1.0 for Windows](https://github.com/b0rg-collective/b0rg/releases/download/v1.1.0/b0rg-1.1.0-win64.zip)** · [Linux node + wallet](https://github.com/b0rg-collective/b0rg/releases/download/v1.1.0/b0rg-1.1.0-linux-x86_64.tar.gz) · [Ubuntu 22.04 server node](https://github.com/b0rg-collective/b0rg/releases/download/v1.1.0/b0rg-1.1.0-ubuntu2204-node-x86_64.tar.gz) · [All downloads and checksums](https://github.com/b0rg-collective/b0rg/releases/tag/v1.1.0)
+
+**v1.1.0 is a security update.** It brings in the security fixes from Litecoin Core 0.21.5.4 through 0.21.5.8. It is not a hard fork and there is no deadline, but mining pools, exchanges and anyone running a B0RG node should update. See the [v1.1.0 release notes](https://github.com/b0rg-collective/b0rg/releases/tag/v1.1.0).
 
 For Windows, unzip and run `b0rg-qt.exe`.
 
-Assimilation Coin is a Litecoin Core v0.21.4 fork. The ticker is **B0RG** (a zero, not the letter O). Proof of work is Kadena-compatible BLAKE2s-256, so Blake2s ASICs such as the Antminer KA3 and the Goldshell KD5, KD6, and KD-Box can mine it on factory firmware. MWEB privacy is opt-in. The desktop wallet calls the coin **drones**.
+Assimilation Coin started as a Litecoin Core v0.21.4 fork. Version 1.1.0 adds the security fixes from Litecoin Core 0.21.5.4 through 0.21.5.8. The ticker is **B0RG** (a zero, not the letter O). Proof of work is Kadena-compatible BLAKE2s-256, so Blake2s ASICs such as the Antminer KA3 and the Goldshell KD5, KD6, and KD-Box can mine it on factory firmware. MWEB privacy is opt-in. The desktop wallet calls the coin **drones**.
 
 Official website: [b0rgcoin.com](https://b0rgcoin.com)
 
@@ -103,10 +105,12 @@ SegWit and MWEB are active from height 1. Sending to a `borgmweb1…` address pe
 
 Point factory Kadena firmware at the public pool. Username is your B0RG address. Password is ignored (`x` is fine).
 
+Both shed-p00l B0RG ports are SOLO: the finder keeps 99% of the block, 1% pool fee. The username is your B0RG wallet address.
+
 | Mode | URL |
 |---|---|
-| PROP, 1% fee | `stratum+tcp://pool.shed-p00l.com:3340` |
-| SOLO | `stratum+tcp://pool.shed-p00l.com:4340` |
+| SOLO, 1% fee | `stratum+tcp://pool.shed-p00l.com:3340` |
+| SOLO, 1% fee | `stratum+tcp://pool.shed-p00l.com:4340` |
 
 To run the same server yourself, against a local node:
 
@@ -117,7 +121,7 @@ python3 stratum/b0rg_stratum.py \
   --fee-address 'B…' --fee-percent 1
 ```
 
-PROP listens on 3340, SOLO on 4340, and a JSON stats page on 19340. A CPU check, with no hardware:
+Both ports, 3340 and 4340, are SOLO, and a JSON stats page on 19340. A CPU check, with no hardware:
 
 ```bash
 python3 stratum/test_miner.py --port 4340 --user 'borg1…worker' --blocks 1
@@ -130,6 +134,9 @@ src/test/test_litecoin --run_test=b0rg_tests
 ```
 
 `b0rg_tests` checks the 7,000,000,009 supply, the 286-byte header against `hashlib.blake2s`, and LWMA. `stratum/integration_test.py` mines on regtest through Stratum and then pegs in, sends MWEB to MWEB, and pegs out.
+
+## Known issue
+- The `generateblock` developer command fails when MWEB is active, which on B0RG is always. The same happens in v1.0.0. Normal mining, pools and wallets do not use it.
 
 ## Community
 

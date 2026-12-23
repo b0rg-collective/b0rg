@@ -16,7 +16,7 @@ Either address is that same seed.
 
 ## Windows
 
-Download `b0rg-win64.zip` from the [v1.0.0 release](https://github.com/b0rg-collective/b0rg/releases/tag/v1.0.0) and unzip it.
+Download `b0rg-1.1.0-win64.zip` from the [v1.1.0 release](https://github.com/b0rg-collective/b0rg/releases/tag/v1.1.0) and unzip it. v1.1.0 is a security update; pools, exchanges and node operators should use it.
 
 Windows SmartScreen will warn you, because the program is unsigned. Click **More info**, then **Run anyway**.
 
@@ -34,11 +34,11 @@ The data folder is `%APPDATA%\B0RG` (usually `C:\Users\YourName\AppData\Roaming\
 
 ## Linux
 
-Download `b0rg-phase1-linux-x86_64.tar.gz` from the [v1.0.0 release](https://github.com/b0rg-collective/b0rg/releases/tag/v1.0.0) and unpack it. The headless programs are `b0rgd` and `b0rg-cli`. Mark them executable and start the node:
+Download `b0rg-1.1.0-linux-x86_64.tar.gz` from the [v1.1.0 release](https://github.com/b0rg-collective/b0rg/releases/tag/v1.1.0) and unpack it. That file needs Ubuntu 24.04, Debian 13 or newer. On Ubuntu 22.04 or Debian 12, use `b0rg-1.1.0-ubuntu2204-node-x86_64.tar.gz` instead (node only). The headless programs are `b0rgd` and `b0rg-cli`. Mark them executable and start the node:
 
 ```bash
-tar -xzf b0rg-phase1-linux-x86_64.tar.gz
-cd b0rg-phase1
+tar -xzf b0rg-1.1.0-linux-x86_64.tar.gz
+cd b0rg-1.1.0
 chmod +x b0rgd b0rg-cli
 ./b0rgd -daemon
 ./b0rg-cli getblockchaininfo
@@ -62,6 +62,9 @@ rpcpassword=<pick a long random one>
 ```
 
 `server=1` turns on RPC so `b0rg-cli` can talk to the node. `listen=1` accepts peer connections on port 19333. The two `addnode` lines point at the live seed. `txindex=1` builds a full transaction index, which explorers need; a normal wallet does not. RPC listens on 127.0.0.1 port 19332 only, as long as you do not set `rpcbind` or `rpcallowip`.
+
+## Known issue
+- The `generateblock` developer command fails when MWEB is active, which on B0RG is always. The same happens in v1.0.0. Normal mining, pools and wallets do not use it.
 
 ## Check that it is syncing
 
@@ -104,9 +107,11 @@ In the GUI wallet, use Receive and copy the address. Write it down. Coins the po
 
 Factory firmware on Kadena Blake2s miners (Antminer KA3, Goldshell KD5, KD6, KD-Box, and similar machines) can mine B0RG. In the miner's pool settings use:
 
-- PROP: `stratum+tcp://pool.shed-p00l.com:3340`
+- SOLO: `stratum+tcp://pool.shed-p00l.com:3340`
 - SOLO: `stratum+tcp://pool.shed-p00l.com:4340`
+
+Both ports are SOLO.
 
 The username is your wallet address. The password is `x`.
 
-PROP shares the block reward with the pool. SOLO pays the whole block only when your machine finds it. The pool pages are at https://shed-p00l.com/pool/b0rg. The public block explorer is https://explorer.shed-p00l.com.
+SOLO means the finder keeps the whole block, minus the 1% pool fee. The pool pages are at https://shed-p00l.com/pool/b0rg. The public block explorer is https://explorer.shed-p00l.com.
