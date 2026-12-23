@@ -1,0 +1,14 @@
+Add missing <stdio.h> include in bundled xcb-util atoms.c.
+GCC 14 treats implicit function declarations as errors, and vsnprintf
+is only declared when HAVE_VASPRINTF pulls in <stdio.h>.
+
+--- a/qtbase/src/3rdparty/xcb/xcb-util/atoms.c
++++ b/qtbase/src/3rdparty/xcb/xcb-util/atoms.c
+@@ -6,6 +6,7 @@
+ #endif
+ 
+ #include <xcb/xcb.h>
++#include <stdio.h>
+ #include <stdlib.h>
+ #include <stdarg.h>
+ #include "xcb_atom.h"
