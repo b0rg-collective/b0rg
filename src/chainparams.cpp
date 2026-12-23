@@ -159,6 +159,8 @@ public:
         strNetworkID = CBaseChainParams::MAIN;
         ApplyCommonConsensus(consensus, false, false);
         consensus.powLimit = uint256S("00000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+        consensus.nMinimumChainWork = uint256S("0x000000000000000000000000000000000000000000000002b020bbd78511e871"); // 80000
+        consensus.defaultAssumeValid = uint256S("0x7d18f9056d2bda5d3c07f3d990b0af44653cabb036f7fd7c0fa7572cfe97c365"); // 80000
 
         pchMessageStart[0] = 0xb0;
         pchMessageStart[1] = 0x46;
@@ -199,9 +201,14 @@ public:
         checkpointData = {
             {
                 {0, uint256S("0x7e3e2d4ad8c78b9f2cdb53657a48d9474049a10393fbfe2678df819c07657799")},
+                {80000, uint256S("0x7d18f9056d2bda5d3c07f3d990b0af44653cabb036f7fd7c0fa7572cfe97c365")},
             }
         };
-        chainTxData = ChainTxData{0, 0, 0};
+        chainTxData = ChainTxData{
+            1797970421,
+            160179,
+            0.066736
+        };
     }
 };
 
